@@ -1,9 +1,6 @@
 # Donia Hassan
 
-Information Systems Engineering student at the Technion – Israel Institute of Technology.  
-Interested in backend development, full-stack systems, databases, data analysis, and practical software engineering: building systems that run end to end, are tested, and can be handed over.
-
-The public projects below are documented repositories that can be explored directly on GitHub and run locally where applicable.
+Information Systems Engineering student at the Technion – Israel Institute of Technology, interested in software engineering, backend and full-stack development, databases, and data science and machine learning.
 
 ---
 
@@ -13,7 +10,8 @@ The public projects below are documented repositories that can be explored direc
 Technion – Israel Institute of Technology
 
 - Dean’s List of Excellence – Spring 2025
-- Relevant coursework: Introduction to Computer Science, Object-Oriented Programming, Software Engineering, Software Engineering for ML, Data Analysis, Database Management, Data Structures and Algorithms, Project Management, Computer Architecture and Operating Systems
+- Relevant coursework: Object-Oriented Programming, Data Structures and Algorithms, Database Management, Software Engineering, Software Engineering for ML, Data Analysis, Computer Architecture and Operating Systems
+
 ---
 
 ## Technical Toolbox
@@ -31,49 +29,58 @@ PostgreSQL, MySQL, MongoDB, relational database design
 Git, GitHub, GitHub Actions, Docker, Docker Compose, Kubernetes, Jenkins, Linux, CI/CD
 
 **Data Analysis & Machine Learning:**  
-Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn, Jupyter Notebook, Excel
+pandas, NumPy, SciPy, statsmodels, Matplotlib, Seaborn, scikit-learn, XGBoost, SHAP, Jupyter Notebook, Excel, Tableau
 
 **Optimization:**  
 Google OR-Tools, CP-SAT constraint programming
-
 
 ---
 
 ## Selected Projects
 
-### Dormify – Dormitory Allocation Management System *(Ongoing)*
+### Dormify – Dormitory Allocation Management System
 
-A full-stack dormitory allocation and housing-management system for a university housing office, originally developed as a Technion team project in collaboration with the Technion Dormitories Office and later extended through a separate post-project engineering effort.
+A full-stack system for managing university dormitories and assigning students to housing. It was developed as a Technion team project in collaboration with the Technion Dormitories Office. I later extended it independently, focusing on architecture, reliability, security, and testing.
 
-The system keeps the student population and the housing inventory (regions, dormitory types, buildings, apartments, rooms, beds) in one place, imports students from Excel, and assigns them to beds with a Google OR-Tools CP-SAT solver that enforces hard rules and weighs configurable soft preferences. Staff handle everything the solver leaves open through an assisted-allocation workbench, transfer requests and what-if planning. Allocation runs execute in a durable PostgreSQL-backed background worker with leases, crash recovery and fencing, and every endpoint enforces role-based, per-region access on the server. The repository includes a React/TypeScript frontend, a Django REST backend, Docker Compose environments, more than 1,000 backend tests, frontend tests, and GitHub Actions CI with dependency audits.
+- **Automated allocation:** a constraint-based solver (Google OR-Tools, CP-SAT) that enforces hard rules and weighs configurable preferences
+- **Assisted allocation:** a staff workspace for cases the solver leaves open, with transfer requests and what-if planning
+- **Student and housing management:** full inventory from regions down to beds, with Excel import and reports
+- **Access control:** role-based and per-region permissions, enforced on the server
+- **Background processing:** allocation runs handled by a PostgreSQL-backed worker
+- **Quality:** more than 1,000 backend tests, frontend tests, and continuous integration with GitHub Actions
 
 **Technologies:** React, TypeScript, JavaScript, Django, Django REST Framework, PostgreSQL, Google OR-Tools (CP-SAT), Docker, GitHub Actions
 
-Repository: [github.com/doniahas/dormify](https://github.com/doniahas/dormify)
+**Repository:** [https://github.com/doniahas/dormify](https://github.com/doniahas/dormify)
 
 ---
 
 ### Smart Wardrobe Platform
 
-A full-stack smart wardrobe platform developed as a team project in the Software Engineering for ML course.
+A full-stack platform for managing a digital wardrobe and getting outfit recommendations from the clothes a user owns. It was developed as a team project in the Software Engineering for ML course.
 
-Users manage their real clothes as a searchable digital wardrobe and receive personalized outfit recommendations from what they own. The platform learns preferences over time from ratings, likes and chat, runs a local AI stylist and a local vision model through Ollama with no external AI API, and grounds its shopping suggestions in real crawled store products so the model never invents an item. It also includes a social feed, direct messages and live notifications. The backend is a Docker Compose set of FastAPI microservices (web, recommendation, catalog crawler, model wrapper) on MongoDB and Redis, with a Caddy production overlay for HTTPS and load-balanced replicas, more than 1,500 automated tests, and GitHub Actions CI.
+- **Personalized recommendations:** outfit suggestions that adapt to ratings, likes, and chat
+- **Local AI:** a stylist chat and a computer vision model running through Ollama, with no external AI API
+- **Grounded shopping suggestions:** based on real products crawled from online stores
+- **Social features:** feed, direct messages, and live notifications
+- **Architecture:** FastAPI microservices with MongoDB and Redis, run with Docker Compose, including a production setup with Caddy
+- **Quality:** more than 1,500 automated tests and continuous integration with GitHub Actions
 
 **Technologies:** Python, FastAPI, MongoDB, Redis, Docker, Docker Compose, Ollama (local LLM and vision models), JavaScript, Caddy, pytest, GitHub Actions
 
-Repository: [github.com/doniahas/smart-wardrobe-platform](https://github.com/doniahas/smart-wardrobe-platform)
+**Repository:** [https://github.com/doniahas/smart-wardrobe-platform](https://github.com/doniahas/smart-wardrobe-platform)
 
 ---
 
 ### Telco Customer Churn Analysis
 
-A data analysis and machine learning project on the Telco customer churn dataset (7,043 customers), completed in the Introduction to Data Analysis course.
+An end-to-end data science project analyzing 7,043 customers of a fictional telecom company to identify churn patterns, model churn risk, and evaluate retention strategies.
 
-The work covers data cleaning, exploratory data analysis and visualization, Bootstrap hypothesis testing of churn differences between customer groups, and a kNN classification model for predicting churn, with the findings documented in a written report.
+The project integrates exploratory data analysis, statistical inference, machine learning model comparison, SHAP explainability, customer segmentation, and business impact analysis. The selected XGBoost model achieves a ROC AUC of 0.913 on held-out data, with findings presented through three interactive Tableau dashboards and a comprehensive research report.
 
-**Technologies:** Python, Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn, Jupyter Notebook
+**Technologies:** Python, pandas, NumPy, SciPy, statsmodels, scikit-learn, XGBoost, SHAP, Matplotlib, Jupyter, Tableau
 
-Repository: [github.com/doniahas/telco-customer-churn-analysis](https://github.com/doniahas/telco-customer-churn-analysis)
+**Repository:** [https://github.com/doniahas/telco-churn-analysis](https://github.com/doniahas/telco-churn-analysis)
 
 ---
 
@@ -84,7 +91,6 @@ Repository: [github.com/doniahas/telco-customer-churn-analysis](https://github.c
 Completed a 300-hour hands-on program focused on backend development, microservices architecture, and DevOps practices.
 
 Main topics included Java, OOP, Spring Boot, REST APIs, JWT, SQL, MongoDB, Docker, Kubernetes, Jenkins, Linux fundamentals, CI/CD, and cloud-oriented deployment.
-
 
 ---
 
